@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTKARSH SHARMA - Creative Head Designer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: #f8f9fa;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .cursor {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor.hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            background: #666;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.01;
+            animation: noise 0.2s infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes noise {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+            100% { transform: translate(5%, 0); }
+        }
+
+        /* --- Blobs Background --- */
+        .blobs-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.18;
+            filter: blur(40px);
+            animation: blobMove 18s infinite alternate;
+        }
+        .blob1 { width: 400px; height: 400px; background: #4ecdc4; left: 5vw; top: 10vh; animation-delay: 0s;}
+        .blob2 { width: 350px; height: 350px; background: #ff6b6b; right: 10vw; top: 30vh; animation-delay: 3s;}
+        .blob3 { width: 300px; height: 300px; background: #fdcb6e; left: 40vw; bottom: 5vh; animation-delay: 6s;}
+        @keyframes blobMove {
+            0% { transform: scale(1) translateY(0);}
+            100% { transform: scale(1.2) translateY(-40px);}
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(.77,0,.18,1);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 300;
+            background: linear-gradient(45deg, #f8f9fa, #adb5bd);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 8s ease-in-out infinite, heroTitleReveal 1.2s cubic-bezier(.77,0,.18,1) 0.2s forwards;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        @keyframes heroTitleReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 2rem;
+            opacity: 0.6;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            font-weight: 300;
+        }
+
+        .role-tags {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.7s both;
+            transition: all 0.3s ease, box-shadow 0.3s;
+            box-shadow: 0 0 0px #4ecdc4;
+        }
+        .tag:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 16px 2px #4ecdc4, 0 0 32px 4px #ff6b6b;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 3s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-5px); }
+            60% { transform: translateX(-50%) translateY(-2px); }
+        }
+
+        .section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+            color: #f8f9fa;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: #666;
+            border-radius: 1px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        /* --- Animated Gradient Border --- */
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            z-index: 2;
+            border-radius: 14px;
+            padding: 2px;
+            background: conic-gradient(from 0deg, #4ecdc4, #ff6b6b, #fdcb6e, #4ecdc4 100%);
+            animation: borderSpin 4s linear infinite;
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        @keyframes borderSpin {
+            100% { transform: rotate(360deg);}
+        }
+        /* --- Card Tilt on Mouse Move --- */
+        .project-card {
+            will-change: transform;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #333, #555);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coffee-app {
+            background: linear-gradient(45deg, #6c5ce7, #74b9ff);
+        }
+
+        .website-design {
+            background: linear-gradient(45deg, #fd79a8, #fdcb6e);
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #f8f9fa;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #f8f9fa;
+        }
+
+        .skill-list {
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .contact {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            margin: 4rem 0;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: #f8f9fa;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-link {
+            padding: 0.8rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            text-decoration: none;
+            color: #f8f9fa;
+            font-weight: 400;
+            transition: all 0.3s ease, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 0px #4ecdc4;
+        }
+        .contact-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        .contact-link:hover::before {
+            left: 100%;
+        }
+        .contact-link:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 16px 2px #4ecdc4, 0 0 32px 4px #ff6b6b;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="noise"></div>
+    <!-- Blobs Background -->
+    <div class="blobs-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+    </div>
+    <div class="floating-elements">
+        <div class="floating-element" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="floating-element" style="left: 40%; animation-delay: 1s;"></div>
+        <div class="floating-element" style="left: 50%; animation-delay: 3s;"></div>
+        <div class="floating-element" style="left: 60%; animation-delay: 5s;"></div>
+        <div class="floating-element" style="left: 70%; animation-delay: 2.5s;"></div>
+        <div class="floating-element" style="left: 80%; animation-delay: 4.5s;"></div>
+        <div class="floating-element" style="left: 90%; animation-delay: 1.5s;"></div>
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Utkarsh Sharma</h1>
+                <p>Creative Head Designer & Visionary</p>
+                <div class="role-tags">
+                    <span class="tag">UI/UX Leadership</span>
+                    <span class="tag">Product Design</span>
+                    <span class="tag">Creative Direction</span>
+                    <span class="tag">Team Management</span>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div style="width: 2px; height: 30px; background: linear-gradient(to bottom, #4ecdc4, transparent); margin: 0 auto;"></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title reveal">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card reveal">
+                    <div class="project-image coffee-app">
+                        ☕
+                    </div>
+                    <h3 class="project-title">BrewMaster Coffee App</h3>
+                    <p class="project-description">
+                        A revolutionary coffee ordering app that transforms the daily coffee ritual into an immersive experience. 
+                        Features include AR menu visualization, personalized brewing recommendations, and social sharing of coffee moments.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Mobile First</span>
+                        <span class="tech-tag">AR Integration</span>
+                        <span class="tech-tag">Micro-interactions</span>
+                        <span class="tech-tag">Design System</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image website-design">
+                        🌐
+                    </div>
+                    <h3 class="project-title">TechFlow SaaS Platform</h3>
+                    <p class="project-description">
+                        A comprehensive SaaS platform redesign focusing on user onboarding and dashboard optimization. 
+                        Increased user engagement by 340% through intuitive animations and seamless user flows.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Web Design</span>
+                        <span class="tech-tag">Animation</span>
+                        <span class="tech-tag">Data Visualization</span>
+                        <span class="tech-tag">Responsive</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-image" style="background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1);">
+                        🏆
+                    </div>
+                    <h3 class="project-title">College Event Leadership</h3>
+                    <p class="project-description">
+                        Led design initiatives for multiple college events, winning prestigious awards for creative excellence. 
+                        Showcased innovative design thinking and creativity while managing cross-functional teams to deliver impactful visual experiences.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Event Design</span>
+                        <span class="tech-tag">Creative Leadership</span>
+                        <span class="tech-tag">Award Winner</span>
+                        <span class="tech-tag">Team Management</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title reveal">Core Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category reveal">
+                    <span class="skill-icon">🎨</span>
+                    <h3 class="skill-title">Creative Direction</h3>
+                    <p class="skill-list">
+                        Visual Strategy • Brand Development • Art Direction • 
+                        Creative Concepts • Design Systems • Innovation Leadership
+                    </p>
+                </div>
+
+                <div class="skill-category reveal">
+                    <span class="skill-icon">👥</span>
+                    <h3 class="skill-title">Team Leadership</h3>
+                    <p class="skill-list">
+                        Cross-functional Collaboration • Mentoring • Project Management • 
+                        Stakeholder Communication • Design Reviews • Team Building
+                    </p>
+                </div>
+
+                <div class="skill-category reveal">
+                    <span class="skill-icon">⚡</span>
+                    <h3 class="skill-title">Technical Skills</h3>
+                    <p class="skill-list">
+                        Advanced Prototyping • Animation Design • Responsive Design • 
+                        Design-to-Code • User Testing • Performance Optimization
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact reveal">
+            <h2>Let's Create Something Amazing</h2>
+            <p style="font-size: 1.1rem; opacity: 0.6; margin-bottom: 2rem; font-weight: 300;">
+                Ready to elevate your design vision? Let's discuss how we can transform your ideas into extraordinary experiences.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:utkarshshamra2304@gmail.com" class="contact-link">📧 Email</a>
+                <a href="https://www.linkedin.com/in/sharma-utkarsh-us" class="contact-link">💼 LinkedIn</a>
+                <a href="#" class="contact-link">📱 Portfolio</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const links = document.querySelectorAll('a, .project-card, .skill-category, .tag');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+            });
+        });
+
+        // Reveal animation on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        function revealOnScroll() {
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial check
+        revealOnScroll();
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add interactive hover effects to project cards
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width/2;
+                const y = e.clientY - rect.top - rect.height/2;
+                card.style.transform = `rotateY(${x/20}deg) rotateX(${-y/20}deg) scale(1.03)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Add floating animation to elements
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = (Math.random() * 3 + 7) + 's';
+            element.style.animationDelay = Math.random() * 2 + 's';
+            document.querySelector('.floating-elements').appendChild(element);
+            setTimeout(() => {
+                element.remove();
+            }, 10000);
+        }
+        // Create floating elements periodically
+        setInterval(createFloatingElement, 2000);
+
+        // Parallax effect for hero section
+        const hero = document.querySelector('.hero');
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 30;
+            const y = (e.clientY / window.innerHeight - 0.5) * 30;
+            hero.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Add noise background
+        function createNoise() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 200;
+            canvas.height = 200;
+            const ctx = canvas.getContext('2d');
+            for (let i = 0; i < 10000; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const opacity = Math.random() * 0.5;
+                ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
+                ctx.fillRect(x, y, 1, 1);
+            }
+            const noise = document.querySelector('.noise');
+            noise.style.backgroundImage = `url(${canvas.toDataURL()})`;
+        }
+        createNoise();
+    </script>
+</body>
+</html>
